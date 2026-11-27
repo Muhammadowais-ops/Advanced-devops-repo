@@ -1,0 +1,6 @@
+consul reload
+consul members ----> to check consul members
+consul join node01 ----> cluster to join
+consul leave ---> leave node
+consul force-leave -prune node01 ---> will forcefully remove node
+consul operator raft peer-lists ---> to see members details
