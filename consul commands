@@ -4,3 +4,15 @@ consul join node01 ----> cluster to join
 consul leave ---> leave node
 consul force-leave -prune node01 ---> will forcefully remove node
 consul operator raft peer-lists ---> to see members details
+
+
+consul kv get app1/        ----> values are base64 encoded
+consul kv put app1/config/ apptree
+consul kv delete app1/config/
+
+consul kv get -recurse app1/              # all keys and values under a prefix
+consul kv get -keys app1/                 # key names only
+consul kv get -detailed app1/config/apiKey  # includes flags and modify index
+consul kv delete -recurse app1/           # delete everything under a prefix
+consul kv put -cas -modify-index=123 app1/config/apiKey 'new'   # update only if unchanged
+consul kv import - < app1.json            # import from stdin
