@@ -16,3 +16,8 @@ consul kv get -detailed app1/config/apiKey  # includes flags and modify index
 consul kv delete -recurse app1/           # delete everything under a prefix
 consul kv put -cas -modify-index=123 app1/config/apiKey 'new'   # update only if unchanged
 consul kv import - < app1.json            # import from stdin
+
+
+consul snapshot save backup.snap
+consul snapshot inspect backup.snap
+consul snapshot restore backup.snap
